@@ -82,65 +82,6 @@
     <p>&copy; 2026 Charlie Janes. Built for Web Development Class.</p>
   </footer>
 
-  <script>
-    const form = document.getElementById('contact-form');
-    const nameInput = document.getElementById('full-name');
-    const emailInput = document.getElementById('email-address');
-    const messageInput = document.getElementById('user-message');
-
-    const nameError = document.getElementById('name-error');
-    const emailError = document.getElementById('email-error');
-    const messageError = document.getElementById('message-error');
-    const formStatus = document.getElementById('form-status');
-
-    function setFieldError(input, errorElement, message) {
-      if (message) {
-        input.setAttribute('aria-invalid', 'true');
-        errorElement.textContent = message;
-      } else {
-        input.removeAttribute('aria-invalid');
-        errorElement.textContent = '';
-      }
-    }
-
-    form.addEventListener('submit', function (event) {
-      event.preventDefault();
-      let isValid = true;
-      formStatus.textContent = '';
-
-      if (nameInput.value.trim() === '') {
-        setFieldError(nameInput, nameError, 'Error: Please enter your full name.');
-        isValid = false;
-      } else {
-        setFieldError(nameInput, nameError, '');
-      }
-
-      const emailValue = emailInput.value.trim();
-      if (emailValue === '' || !emailValue.includes('@') || !emailValue.includes('.')) {
-        setFieldError(emailInput, emailError, 'Error: Please enter a valid email address.');
-        isValid = false;
-      } else {
-        setFieldError(emailInput, emailError, '');
-      }
-
-      if (messageInput.value.trim() === '') {
-        setFieldError(messageInput, messageError, 'Error: Please enter a message before submitting.');
-        isValid = false;
-      } else {
-        setFieldError(messageInput, messageError, '');
-      }
-
-      if (isValid) {
-        formStatus.textContent = 'Thank you! Your message has been validated and sent.';
-        form.reset();
-      } else {
-        const firstInvalid = form.querySelector('[aria-invalid="true"]');
-        if (firstInvalid) {
-          firstInvalid.focus();
-        }
-      }
-    });
-  </script>
-
+  <script src="script.js" defer></script>
 </body>
 </html>
