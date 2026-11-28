@@ -101,4 +101,28 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+
+  // 3. Optional Bonus: GitHub API fetch on projects.html
+  const githubContainer = document.querySelector('#github-profile');
+  if (githubContainer) {
+    const username = 'c-janes';
+
+    fetch(`https://api.github.com/users/${username}`)
+      .then((response) => {
+        if (!response.ok) {
+          throw new Error(`GitHub API error: ${response.status}`);
+        }
+        return response.json();
+      })
+      .then((data) => {
+        githubContainer.innerHTML = `
+          <p><strong>@${data.login}</strong>${data.bio ? ` — ${data.bio}` : ''}</p>
+          <p>Public Repos: ${data.public_repos} | Followers: ${data.followers}</p>
+          <p><a href="${data.html_url}" target="_blank" rel="noopener noreferrer">Open GitHub Profile</a></p>
+        `;
+      })
+      .catch(() => {
+        githubContainer.innerHTML = '<p>Unable to load GitHub profile data right now.</p>';
+      });
+  }
 });
