@@ -257,3 +257,27 @@ input[type="radio"] {
     grid-column: span 2;
   }
 }
+
+.filter-group {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  background-color: #29292e;
+  color: #f4f4f6;
+  border: 1px solid #52525b;
+  border-radius: 6px;
+  padding: 8px 14px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filter-btn.active {
+  background-color: #00875f;
+  border-color: #00875f;
+  color: #ffffff;
+}
