@@ -20,20 +20,28 @@
   </header>
 
   <main>
-    <section class="card">
+    <section class="card full-width" aria-label="Project Filters">
+      <h2>Filter Projects</h2>
+      <div class="filter-group">
+        <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All</button>
+        <button type="button" class="filter-btn" data-filter="homelab" aria-pressed="false">Homelab & Linux</button>
+        <button type="button" class="filter-btn" data-filter="web" aria-pressed="false">Web Dev</button>
+      </div>
+    </section>
+
+    <section class="card" data-category="homelab">
       <h2>CloudVault Storage</h2>
-      <p>A self-hosted personal cloud storage platform running on a Raspberry Pi 5 with an external ext4 storage array and automated system health monitoring.</p>
-      <p><a href="https://github.com/c-janes" target="_blank" rel="noopener noreferrer">View GitHub Profile</a></p>
+      <p>Self-hosted personal cloud storage running on a Raspberry Pi 5 with external storage and health monitoring scripts.</p>
     </section>
 
-    <section class="card">
+    <section class="card" data-category="homelab">
       <h2>Home Lab Infrastructure</h2>
-      <p>A multi-node home server setup utilizing a Lenovo ThinkCentre and Raspberry Pi connected over a secure Tailscale mesh VPN for local routing and backups.</p>
+      <p>Multi-node setup with a Lenovo mini PC, Raspberry Pi, and Tailscale networking.</p>
     </section>
 
-    <section class="card">
+    <section class="card" data-category="web">
       <h2>Web Portfolio</h2>
-      <p>A responsive, multi-page HTML5 and CSS3 portfolio built with semantic markup, CSS Grid, and WCAG AA accessibility compliance.</p>
+      <p>Responsive multi-page portfolio built with HTML5, CSS3, accessibility checks, and JavaScript.</p>
     </section>
   </main>
 
